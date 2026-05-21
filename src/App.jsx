@@ -972,6 +972,7 @@ function Dashboard({ user, onNav, showTour, setShowTour }) {
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 20 }}>
             {SKILL_KEYS.map(key => (
               <div key={key}>
+                {icon: "💻", label: "Open Code Arena", action: () => onNav("codearena"), color: G.cyan },
                 <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, marginBottom: 6 }}>
                   <span>{SKILL_ICONS[key]} {key}</span>
                   <span className="mono" style={{ color: G.accent }}>{skills[key] || 0}%</span>
@@ -2820,6 +2821,7 @@ export default function App() {
             {appPage === "dashboard" && <Dashboard user={user} onNav={setAppPage} showTour={showTour} setShowTour={setShowTour} />}
             {appPage === "profile" && <ProfilePage user={user} onUpdateUser={handleUpdateUser} onNav={setAppPage} />}
             {appPage === "assessment" && <SkillAssessment user={user} onSave={handleSaveSkills} onNav={setAppPage} />}
+            {appPage === "codearena" && <CodeArena user={user} />}
             {appPage === "dsa" && <DSAGame />}
             {appPage === "story" && (
               <Suspense fallback={<div style={{ color: "#94a3b8", padding: 40 }}>Loading Story Mode...</div>}>
